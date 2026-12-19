@@ -1,7 +1,7 @@
 {config, lib, pkgs, ...}:
 
 let
-    cfg = config.programs.mole-cleaner
+    cfg = config.programs.mole-cleaner;
 in
 {
     options.programs.mole-cleaner = {
