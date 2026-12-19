@@ -1,0 +1,37 @@
+{config, lib, pkgs, ...}:
+
+let
+    cfg = config.programs.mole-cleaner
+in
+{
+    options.programs.mole-cleaner = {
+        enable = lib.mkEnableOption "mole-cleaner";
+        package = pkgs.mole-cleaner;
+        whitelist = lib.mkOption {
+            type = lib.types.lines;
+            default = ''
+                # Mole Whitelist - Protected paths won't be deleted
+                # Add one pattern per line to keep items safe.
+                ~/.gradle/daemon/*
+                ~/Library/Caches/ms-playwright*
+                ~/Library/Caches/com.nssurge.surge-mac/*
+                ~/Library/Application Support/com.nssurge.surge-mac/*
+                FINDER_METADATA
+                ~/.gradle/caches/*
+                ~/Library/Caches/JetBrains*
+                ~/Library/Caches/com.jetbrains.toolbox*
+                ~/Library/Application Support/JetBrains*
+                ~/Library/Caches/com.apple.finder
+                ~/Library/Mobile Documents*
+            '';
+            description = "Which files to protect from mole-cleaner. Each line is a glob pattern.";
+        };
+    };
+
+    config = lib.mkIf cfg.enable {
+        home.packages = [ cfg.package ];
+        xdg.configFile."mole/whitelist".text = ''
+            ${cfg.whitelist}
+        '';
+    };
+}
