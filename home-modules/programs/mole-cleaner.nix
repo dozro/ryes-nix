@@ -22,7 +22,7 @@ in
             description = "Whether to protect the Documents folder from mole-cleaner.";
         };
         protections = {
-            jetBrains{
+            jetBrains = {
                 caches = lib.mkOption {
                     type = lib.types.bool;
                     default = false;
