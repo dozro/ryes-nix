@@ -22,15 +22,42 @@ in
             description = "Whether to protect the Documents folder from mole-cleaner.";
         };
         protections = {
-            jetBrainsCaches = lib.mkOption {
-                type = lib.types.bool;
-                default = true;
-                description = "Whether to protect JetBrains caches from mole-cleaner.";
+            jetBrains{
+                caches = lib.mkOption {
+                    type = lib.types.bool;
+                    default = false;
+                    description = "Whether to protect JetBrains caches from mole-cleaner.";
+                };
+                toolboxCaches = lib.mkOption {
+                    type = lib.types.bool;
+                    default = false;
+                    description = "Whether to protect JetBrains Toolbox caches from mole-cleaner.";
+                };
+                applicationSupport = lib.mkOption {
+                    type = lib.types.bool;
+                    default = true;
+                    description = "Whether to protect JetBrains Application Support from mole-cleaner.";
+                };
             };
             userConfigs = lib.mkOption {
                 type = lib.types.bool;
                 default = true;
                 description = "Whether to protect user configs from mole-cleaner.";
+            };
+            playwrightCaches = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Whether to protect Playwright caches from mole-cleaner.";
+            };
+            surgeCaches = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Whether to protect Surge caches from mole-cleaner.";
+            };
+            gradleCaches = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Whether to protect Gradle caches from mole-cleaner.";
             };
         };
         whitelist = lib.mkOption {
@@ -38,17 +65,10 @@ in
             default = ''
                 # Mole Whitelist - Protected paths won't be deleted
                 # Add one pattern per line to keep items safe.
-                ~/.gradle/daemon/*
-                ~/Library/Caches/ms-playwright*
-                ~/Library/Caches/com.nssurge.surge-mac/*
-                ~/Library/Application Support/com.nssurge.surge-mac/*
+                ${config.home.homeDirectory}/.gradle/daemon/*
                 FINDER_METADATA
-                ~/.gradle/caches/*
-                ~/Library/Caches/JetBrains*
-                ~/Library/Caches/com.jetbrains.toolbox*
-                ~/Library/Application Support/JetBrains*
-                ~/Library/Caches/com.apple.finder
-                ~/Library/Mobile Documents*
+                ${config.home.homeDirectory}/Library/Caches/com.apple.finder
+                ${config.home.homeDirectory}/Library/Mobile Documents*
             '';
             description = "Which files to protect from mole-cleaner. Each line is a glob pattern.";
         };
@@ -60,8 +80,14 @@ in
             ${cfg.whitelist}
             ${lib.optionalString cfg.protectDownloadsFolder "${config.home.homeDirectory}/Downloads/*"}
             ${lib.optionalString cfg.protectDocumentsFolder "${config.home.homeDirectory}/Documents/*"}
-            ${lib.optionalString cfg.protections.jetBrainsCaches "${config.home.homeDirectory}/Library/Caches/JetBrains*"}
+            ${lib.optionalString cfg.protections.jetBrains.caches "${config.home.homeDirectory}/Library/Caches/JetBrains*"}
+            ${lib.optionalString cfg.protections.jetBrains.toolboxCaches "${config.home.homeDirectory}/Library/Caches/com.jetbrains.toolbox*"}
+            ${lib.optionalString cfg.protections.jetBrains.applicationSupport "${config.home.homeDirectory}/Library/Application Support/JetBrains*"}
             ${lib.optionalString cfg.protections.userConfigs "${config.home.homeDirectory}/.config/*"}
+            ${lib.optionalString cfg.protections.playwrightCaches "${config.home.homeDirectory}/Library/Caches/com.microsoft.playwright*"}
+            ${lib.optionalString cfg.protections.surgeCaches "${config.home.homeDirectory}/Library/Caches/com.nssurge.surge-mac*"}
+            ${lib.optionalString cfg.protections.surgeCaches "${config.home.homeDirectory}/Library/Application Support/com.nssurge.surge-mac/*"}
+            ${lib.optionalString cfg.protections.gradleCaches "${config.home.homeDirectory}/.gradle/caches/*"}
         '';
     };
 }
