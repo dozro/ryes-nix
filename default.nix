@@ -1,4 +1,5 @@
-{ pkgs ? import <nixpkgs> {} }:
 {
-    ryeConfigFiles = import ./config-files/default.nix { inherit pkgs; };
+    modules = {
+        ryeConfigFiles = ./modules/config-files/default.nix;
+    };
 }
