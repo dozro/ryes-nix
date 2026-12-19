@@ -58,10 +58,10 @@ in
         home.packages = [ cfg.package ];
         xdg.configFile."mole/whitelist".text = ''
             ${cfg.whitelist}
-            ${lib.optionalString cfg.protectDownloadsFolder "${cfg.home.homeDirectory}/Downloads/*"}
-            ${lib.optionalString cfg.protectDocumentsFolder "${cfg.home.homeDirectory}/Documents/*"}
-            ${lib.optionalString cfg.protections.jetBrainsCaches "${cfg.home.homeDirectory}/Library/Caches/JetBrains*"}
-            ${lib.optionalString cfg.protections.userConfigs "${cfg.home.homeDirectory}/.config/*"}
+            ${lib.optionalString cfg.protectDownloadsFolder "${config.home.homeDirectory}/Downloads/*"}
+            ${lib.optionalString cfg.protectDocumentsFolder "${config.home.homeDirectory}/Documents/*"}
+            ${lib.optionalString cfg.protections.jetBrainsCaches "${config.home.homeDirectory}/Library/Caches/JetBrains*"}
+            ${lib.optionalString cfg.protections.userConfigs "${config.home.homeDirectory}/.config/*"}
         '';
     };
 }
