@@ -6,8 +6,11 @@ in
 {
     options.programs.mole-cleaner = {
         enable = lib.mkEnableOption "mole-cleaner";
-        package = pkgs.mole-cleaner;
-        whitelist = lib.mkOption {
+        package = lib.mkOption {
+            type = lib.types.package;
+            default = pkgs.mole-cleaner;
+            description = "The mole-cleaner package to install.";
+        };        whitelist = lib.mkOption {
             type = lib.types.lines;
             default = ''
                 # Mole Whitelist - Protected paths won't be deleted

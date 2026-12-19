@@ -6,7 +6,11 @@ in
 {
     options.programs.mole-cleaner = {
         enable = lib.mkEnableOption "mole-cleaner";
-        package = pkgs.mole-cleaner;
+        package = lib.mkOption {
+            type = lib.types.package;
+            default = pkgs.mole-cleaner;
+            description = "The mole-cleaner package to install.";
+        };
         whitelist = lib.mkOption {
             type = lib.types.lines;
             default = ''
