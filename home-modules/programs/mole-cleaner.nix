@@ -11,7 +11,7 @@ in
             default = pkgs.mole-cleaner;
             description = "The mole-cleaner package to install.";
         };
-                protectDownloadsFolder = lib.mkOption {
+        protectDownloadsFolder = lib.mkOption {
             type = lib.types.bool;
             default = false;
             description = "Whether to protect the Downloads folder from mole-cleaner.";
