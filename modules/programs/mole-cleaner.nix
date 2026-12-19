@@ -10,7 +10,25 @@ in
             type = lib.types.package;
             default = pkgs.mole-cleaner;
             description = "The mole-cleaner package to install.";
-        };        whitelist = lib.mkOption {
+        };        
+        protectDownloadsFolder = lib.mkOption {
+            type = lib.types.bool;
+            default = false;
+            description = "Whether to protect the Downloads folder from mole-cleaner.";
+        };
+        protectDocumentsFolder = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
+            description = "Whether to protect the Documents folder from mole-cleaner.";
+        };
+        protections = {
+            jetBrainsCaches = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Whether to protect JetBrains caches from mole-cleaner.";
+            };
+        };
+        whitelist = lib.mkOption {
             type = lib.types.lines;
             default = ''
                 # Mole Whitelist - Protected paths won't be deleted
@@ -21,7 +39,6 @@ in
                 ~/Library/Application Support/com.nssurge.surge-mac/*
                 FINDER_METADATA
                 ~/.gradle/caches/*
-                ~/Library/Caches/JetBrains*
                 ~/Library/Caches/com.jetbrains.toolbox*
                 ~/Library/Application Support/JetBrains*
                 ~/Library/Caches/com.apple.finder
@@ -35,6 +52,9 @@ in
         environment.systemPackages = [ cfg.package ];
         xdg.configFile."mole/whitelist".text = ''
             ${cfg.whitelist}
+            ${lib.optionalString cfg.protectDownloadsFolder " ~/Downloads/*"}
+            ${lib.optionalString cfg.protectDocumentsFolder " ~/Documents/*"}
+            ${lib.optionalString cfg.protections.jetBrainsCaches " ~/Library/Caches/JetBrains*"}
         '';
     };
 }
