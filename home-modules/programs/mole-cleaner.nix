@@ -27,6 +27,10 @@ in
                 default = true;
                 description = "Whether to protect JetBrains caches from mole-cleaner.";
             };
+            userConfigs = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Whether to protect user configs from mole-cleaner.";
         };
         whitelist = lib.mkOption {
             type = lib.types.lines;
@@ -53,9 +57,10 @@ in
         home.packages = [ cfg.package ];
         xdg.configFile."mole/whitelist".text = ''
             ${cfg.whitelist}
-            ${lib.optionalString cfg.protectDownloadsFolder " ~/Downloads/*"}
-            ${lib.optionalString cfg.protectDocumentsFolder " ~/Documents/*"}
-            ${lib.optionalString cfg.protections.jetBrainsCaches " ~/Library/Caches/JetBrains*"}
+            ${lib.optionalString cfg.protectDownloadsFolder "${cfg.home.homeDirectory}/Downloads/*"}
+            ${lib.optionalString cfg.protectDocumentsFolder "${cfg.home.homeDirectory}/Documents/*"}
+            ${lib.optionalString cfg.protections.jetBrainsCaches "${cfg.home.homeDirectory}/Library/Caches/JetBrains*"}
+            ${lib.optionalString cfg.protections.userConfigs "${cfg.home.homeDirectory}/.config/*"}
         '';
     };
 }
