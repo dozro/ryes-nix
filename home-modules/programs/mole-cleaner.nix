@@ -31,6 +31,7 @@ in
                 type = lib.types.bool;
                 default = true;
                 description = "Whether to protect user configs from mole-cleaner.";
+            };
         };
         whitelist = lib.mkOption {
             type = lib.types.lines;
