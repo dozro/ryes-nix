@@ -1,3 +1,4 @@
+{pkgs, ...}:
 {
     modules = {
         ryeConfigFiles = ./modules/config-files/default.nix;
@@ -10,7 +11,9 @@
     };
     pkgs = {
         vscode-extensions = {
-            vue = ./pkgs/vscode/extensions/vue.nix;
+            vue = {
+                volar = pkgs.callPackage ./pkgs/vscode/extensions/vue.nix { };
+            }
         };
     };
 }
