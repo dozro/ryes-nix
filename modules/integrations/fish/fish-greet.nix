@@ -13,6 +13,6 @@ in
 
   config = lib.mkIf cfg.enable {
     programs.fish.enable = true;
-    environment.systemPackages = [ (pkgs.callPackage ../../pkgs/integrations/fish/fish-greet.nix { }) ];
+    environment.systemPackages = [ (pkgs.callPackage ../../../pkgs/integrations/fish/fish-greet.nix { }) ];
   };
 }
