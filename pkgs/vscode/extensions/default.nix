@@ -1,3 +1,3 @@
 { callPackage }: {
-  vue = callPackage ./vue.nix { };
+  vue = callPackage ./vue { };
 }
