@@ -5,10 +5,11 @@
   ...
 }:
 let
-  cfg = config.rnix.fishGreet;
+  cfg = config.rnix.shell.integrations.fishGreet;
 in
 {
-  options.integrations.fishGreet.enable = lib.mkEnableOption "the greet fish function";
+  options.rnix.shell.integrations.fishGreet.enable =
+    lib.mkEnableOption "the greet fish function";
 
   config = lib.mkIf cfg.enable {
     programs.fish.enable = true;
