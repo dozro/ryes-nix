@@ -13,7 +13,7 @@
         vscode-extensions = {
             vue = {
                 volar = pkgs.callPackage ./pkgs/vscode/extensions/vue.nix { };
-            }
+            };
         };
     };
 }
