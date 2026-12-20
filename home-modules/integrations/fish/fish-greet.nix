@@ -5,10 +5,10 @@
   ...
 }:
 let
-  cfg = config.shell.integrations.fishGreet;
+  cfg = config.home.shell.integrations.fishGreet;
 in
 {
-  options.shell.integrations.fishGreet.enable =
+  options.home.shell.integrations.fishGreet.enable =
     lib.mkEnableOption "the greet fish function";
 
   config = lib.mkIf cfg.enable {
