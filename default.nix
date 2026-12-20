@@ -8,5 +8,5 @@
         mole-cleaner = ./home-modules/programs/mole-cleaner.nix;
         fish-greet = ./home-modules/integrations/fish/fish-greet.nix;
     };
-    pkgs = ./pkgs/default.nix;
+    packages = pkgs: import ./pkgs { inherit pkgs; };
 }
