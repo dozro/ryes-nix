@@ -8,7 +8,7 @@ let
   cfg = config.rnix.fishGreet;
 in
 {
-  options.shell.integrations.fishGreet.enable = lib.mkEnableOption "the greet fish function";
+  options.integrations.fishGreet.enable = lib.mkEnableOption "the greet fish function";
 
   config = lib.mkIf cfg.enable {
     programs.fish.enable = true;
