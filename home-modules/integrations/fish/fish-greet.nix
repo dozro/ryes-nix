@@ -12,6 +12,6 @@ in
 
   config = lib.mkIf cfg.enable {
     programs.fish.enable = true;
-    home.packages = [ (pkgs.callPackage pkg { }) ];
+    home.packages = [ (pkgs.callPackage ../../pkgs/integrations/fish/fish-greet.nix { }) ];
   };
 }
