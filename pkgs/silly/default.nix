@@ -1,0 +1,3 @@
+{ callPackage }: {
+  meow = callPackage ./meow { };
+}
