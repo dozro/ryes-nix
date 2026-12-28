@@ -1,6 +1,7 @@
 { lib
 , buildGoModule
 , fetchFromGitHub
+, git
 }:
 
 buildGoModule (finalAttrs: {
@@ -13,6 +14,9 @@ buildGoModule (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-QM0SWB7CM4JEsJ63Js7iEulxE8PNaQGUDj3vydIuXLY=";
   };
+  runtimeInputs = [
+    git
+  ];
 
   vendorHash = "sha256-RNw7wMaFxy2158GSMAAiu+tCQZ5abH7zO3dZsRNiOSY=";
 
