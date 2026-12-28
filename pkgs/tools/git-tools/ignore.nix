@@ -2,6 +2,8 @@
 , buildGoModule
 , fetchFromGitHub
 , git
+, protobuf
+, protoc-gen-go
 }:
 
 buildGoModule (finalAttrs: {
@@ -17,6 +19,18 @@ buildGoModule (finalAttrs: {
   runtimeInputs = [
     git
   ];
+  subPackages = [ "cmd/git-ignore" ];
+
+  # for code generation
+  preBuild = ''
+    go generate ./internal/pkg/commonStrings/version.go
+  '';
+  
+  postInstall = ''
+    ln -s "$out/bin/git-ignore-tool" "$out/bin/git-ignore"
+    ln -s "$out/bin/git-ignore-tool" "$out/bin/git-unignore"
+    ln -s "$out/bin/git-ignore-tool" "$out/bin/git-untrack-ignored"
+  '';
 
   vendorHash = "sha256-RNw7wMaFxy2158GSMAAiu+tCQZ5abH7zO3dZsRNiOSY=";
 
