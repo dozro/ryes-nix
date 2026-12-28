@@ -1,10 +1,10 @@
 {config, lib, pkgs, ...}:
 
 let
-    cfg = config.programs.git.lfs;
+    cfg = config.programs.git.git-lfs;
 in
 {
-    options.programs.git.lfs = {
+    options.programs.git.git-lfs = {
         enable = lib.mkEnableOption "git-lfs";
         package = lib.mkOption {
             type = lib.types.package;
