@@ -11,7 +11,7 @@ buildGoModule (finalAttrs: {
     owner = "dozro";
     repo = "git-ignore-tool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    hash = "sha256-QM0SWB7CM4JEsJ63Js7iEulxE8PNaQGUDj3vydIuXLY=";
   };
 
   vendorHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
