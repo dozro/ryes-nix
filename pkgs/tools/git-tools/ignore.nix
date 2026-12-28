@@ -14,7 +14,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-QM0SWB7CM4JEsJ63Js7iEulxE8PNaQGUDj3vydIuXLY=";
   };
 
-  vendorHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  vendorHash = "sha256-RNw7wMaFxy2158GSMAAiu+tCQZ5abH7zO3dZsRNiOSY=";
 
   meta = {
     description = "Go Cli to make ignoring files more intuitive";
