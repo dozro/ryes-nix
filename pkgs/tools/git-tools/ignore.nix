@@ -25,8 +25,9 @@ buildGoModule (finalAttrs: {
   preBuild = ''
     go generate ./internal/pkg/commonStrings/version.go
   '';
-  
+
   postInstall = ''
+    mv "$out/bin/git-ignore" "$out/bin/git-ignore-tool"
     ln -s "$out/bin/git-ignore-tool" "$out/bin/git-ignore"
     ln -s "$out/bin/git-ignore-tool" "$out/bin/git-unignore"
     ln -s "$out/bin/git-ignore-tool" "$out/bin/git-untrack-ignored"
