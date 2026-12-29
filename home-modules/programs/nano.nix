@@ -64,6 +64,11 @@ in
                 default = false;
                 description = "Use key bindings similar to the ones that most modern programs use: ^X cuts, ^C copies, ^V pastes, ^Z undoes, ^Y redoes, ^F searches forward, ^G searches next, ^S saves, ^O opens a file, ^Q quits, and (when the terminal permits) ^H shows help. Furthermore, ^A sets the mark, ^B searches backward, ^D searches previous, ^R makes replacements, ^P shows the position, ^T goes to a line, ^W writes out a file, and ^E executes a command. When used, this option must be put near the beginning of your nanorc file, before any bind command. (Note that this overrides option preserve.)";
             };
+            enableHistoryLog = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Save the last hundred search strings and replacement strings and executed commands, so they can be easily reused in later sessions.";
+            };
         };
     };
     config = lib.mkIf cfg.enable {
@@ -79,6 +84,7 @@ in
             ${lib.optionalString cfg.options.saveOnExit "set saveonexit"}
             ${lib.optionalString cfg.options.noNewLines "set nonewlines"}
             ${lib.optionalString cfg.options.useModernBindings "set modernbindings"}
+            ${lib.optionalString cfg.options.enableHistoryLog "set historylog"}
         '';
     };
 }
