@@ -29,12 +29,12 @@ in
                     description = "The directory the backup should be made to";
                 };
             };
-            autoindent = lib.mkOption {
+            autoIndent = lib.mkOption {
                 type = lib.types.bool;
                 default = true;
                 description = "Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if that previous line starts a paragraph — when breaklonglines is active).";
             };
-            breaklonglines = lib.mkOption {
+            breakLongLines = lib.mkOption {
                 type = lib.types.bool;
                 default = false;
                 description = "Automatically hard-wrap the current line when it becomes overlong — that is: when it becomes wider than the value given with set fill (which defaults to the width of the terminal minus eight).";
@@ -49,6 +49,21 @@ in
                 default = true;
                 description = "Display line numbers to the left of the text area. (Any line with an anchor additionally gets a mark in the margin.)";
             };
+            saveOnExit = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Save a changed buffer automatically on exit (^X); don’t prompt.";
+            };
+            noNewLines = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                description = "Don’t automatically add a newline when a text does not end with one. (This can cause you to save non-POSIX text files.)";
+            };
+            useModernBindings = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                description = "Use key bindings similar to the ones that most modern programs use: ^X cuts, ^C copies, ^V pastes, ^Z undoes, ^Y redoes, ^F searches forward, ^G searches next, ^S saves, ^O opens a file, ^Q quits, and (when the terminal permits) ^H shows help. Furthermore, ^A sets the mark, ^B searches backward, ^D searches previous, ^R makes replacements, ^P shows the position, ^T goes to a line, ^W writes out a file, and ^E executes a command. When used, this option must be put near the beginning of your nanorc file, before any bind command. (Note that this overrides option preserve.)";
+            };
         };
     };
     config = lib.mkIf cfg.enable {
@@ -57,10 +72,13 @@ in
             ${cfg.rc}
             ${lib.optionalString cfg.options.backup.enable "set backup"}
             ${lib.optionalString (cfg.options.backup.enable && cfg.options.backup.dir != null) "set backupdir ${cfg.options.backup.dir}"}
-            ${lib.optionalString cfg.options.autoindent "set autoindent"}
-            ${lib.optionalString cfg.options.breaklonglines "set breaklonglines"}
+            ${lib.optionalString cfg.options.autoIndent "set autoindent"}
+            ${lib.optionalString cfg.options.breakLongLines "set breaklonglines"}
             ${lib.optionalString cfg.options.fileLocking "set locking"}
             ${lib.optionalString cfg.options.linenumbers "set linenumbers"}
+            ${lib.optionalString cfg.options.saveOnExit "set saveonexit"}
+            ${lib.optionalString cfg.options.noNewLines "set nonewlines"}
+            ${lib.optionalString cfg.options.useModernBindings "set modernbindings"}
         '';
     };
 }
