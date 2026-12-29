@@ -73,17 +73,26 @@ in
         syntaxHighlighting = {
             nanorc = {
                 # not yet used
-                enable = lib.mkEnableOption "nanorc";
+                enable = lib.mkOption {
+                    type = lib.types.bool;
+                    default = true;
+                    description = "enable the nanorc syntax highlighting";
+                };
                 package = lib.mkOption {
                     type = lib.types.package;
                     default = pkgs.nanorc;
-                    description = "The nanorc package to install.";
+                    description = "The nanorc (for syntax highlighting) package to install.";
                 };
             };
         };
     };
     config = lib.mkIf cfg.enable {
-        home.packages = [ cfg.package ];
+        home.packages = [ 
+            cfg.package 
+            ++ lib.optionals cfg.syntaxHighlighting.enable [
+                cfg.syntaxHighlighting.package
+            ]
+        ];
         xdg.configFile."nano/nanorc".text = ''
             ${cfg.rc}
             ${lib.optionalString cfg.options.backup.enable "set backup"}
