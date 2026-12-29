@@ -70,6 +70,17 @@ in
                 description = "Save the last hundred search strings and replacement strings and executed commands, so they can be easily reused in later sessions.";
             };
         };
+        syntaxHighlighting = {
+            nanorc = {
+                # not yet used
+                enable = lib.mkEnableOption "nanorc";
+                package = lib.mkOption {
+                    type = lib.types.package;
+                    default = pkgs.nanorc;
+                    description = "The nanorc package to install.";
+                };
+            };
+        };
     };
     config = lib.mkIf cfg.enable {
         home.packages = [ cfg.package ];
