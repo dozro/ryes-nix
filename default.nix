@@ -8,6 +8,7 @@
         mole-cleaner = ./home-modules/programs/mole-cleaner.nix;
         fish-greet = ./home-modules/integrations/fish/fish-greet.nix;
         git-lfs = ./home-modules/programs/git/lfs.nix;
+        nano = ./home-modules/programs/nano.nix;
     };
     packages = pkgs: import ./pkgs { inherit pkgs; };
 }
