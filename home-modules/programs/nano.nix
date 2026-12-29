@@ -13,6 +13,7 @@ in
         };
         rc = lib.mkOption {
             type = lib.types.lines;
+            default = "";
             description = "The system-wide nano configuration. See nanorc(5).";
         };
     };
