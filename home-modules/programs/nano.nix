@@ -87,12 +87,11 @@ in
         };
     };
     config = lib.mkIf cfg.enable {
-        home.packages = [ 
-            cfg.package 
+        home.packages = 
+            [ cfg.package ]
             ++ lib.optionals cfg.syntaxHighlighting.enable [
                 cfg.syntaxHighlighting.package
-            ]
-        ];
+            ];
         xdg.configFile."nano/nanorc".text = ''
             ${cfg.rc}
             ${lib.optionalString cfg.options.backup.enable "set backup"}
