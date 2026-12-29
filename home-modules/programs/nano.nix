@@ -89,8 +89,8 @@ in
     config = lib.mkIf cfg.enable {
         home.packages = 
             [ cfg.package ]
-            ++ lib.optionals cfg.syntaxHighlighting.enable [
-                cfg.syntaxHighlighting.package
+            ++ lib.optionals cfg.syntaxHighlighting.nanorc.enable [
+                cfg.syntaxHighlighting.nanorc.package
             ];
         xdg.configFile."nano/nanorc".text = ''
             ${cfg.rc}
