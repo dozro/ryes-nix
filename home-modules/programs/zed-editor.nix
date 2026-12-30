@@ -15,6 +15,11 @@ in
       default = false;
       description = "Whether or not to automatically check for updates.";
     };
+    closeOnFileDelete = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Whether to automatically close editor tabs when their corresponding files are deleted from disk. When enabled, this setting will automatically close tabs for files that have been deleted from the file system. This is particularly useful for workflows involving temporary or scratch files that are frequently created and deleted. When disabled (default), deleted files remain open with a strikethrough through their tab title."
+    }
     autoSignatureHelp = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -49,6 +54,13 @@ in
         description = "Autosave delay in ms; only set when preset is set to \"after_delay\", default is 500";
       };
     };
+    commandPalette = {
+      useCommandHistory = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to use command history ranking for sorting in the command palette.";
+      }
+    };
   };
   config = lib.mkIf cfg.enable {
     assertions = [
@@ -78,6 +90,12 @@ in
       ({
         auto_signature_help = cfg.autoSignatureHelp.enable;
         show_signature_help_after_edits = cfg.autoSignatureHelp.afterEdits;
+      })
+      ({close_on_file_delete = cfg.closeOnFileDelete;})
+      ({
+        command_palette = {
+          use_command_history = cfg.commandPalette.useCommandHistory;
+        };
       })
     ];
   };
