@@ -61,6 +61,13 @@ in
         description = "Whether to use command history ranking for sorting in the command palette.";
       }
     };
+    ai = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether to enable any AI features in Zed";
+      };
+    };
   };
   config = lib.mkIf cfg.enable {
     assertions = [
@@ -96,6 +103,10 @@ in
         command_palette = {
           use_command_history = cfg.commandPalette.useCommandHistory;
         };
+      })
+      ({
+        # we reversed the logic for that setting
+        disable_ai = !cfg.ai.enable;
       })
     ];
   };
