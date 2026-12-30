@@ -41,7 +41,7 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = cfg.autoSave.preset != "after_delay" && cfg.autoSave.delay.isDefined;
+        assertion = cfg.autoSave.delay == null || cfg.autoSave.preset == "after_delay";
         message = "only set the autosave delay when autosave is set to \"after_delay\"";
       }
     ];
