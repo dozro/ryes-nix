@@ -68,12 +68,35 @@ in
         description = "Whether to enable any AI features in Zed";
       };
     };
+    direnv = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to enable the direnv integration of zed";
+      };
+      load = lib.mkOption {
+        type = lib.types.enum [
+          # Use the shell hook to load direnv. This relies on direnv to activate upon entering the directory. Supports POSIX shells and fish.
+          "shell_hook"
+          # Use direnv export json to load direnv. This will load direnv directly without relying on the shell hook and might cause some inconsistencies. This allows direnv to work with any shell.
+          "direct"
+          # No shell environment will be loaded automatically; direnv must be invoked manually (e.g. with direnv exec) to be used.
+          "disabled"
+        ];
+        default = if !cfg.direnv.enable then "disabled" else "direct";
+        description = " Settings for direnv integration. Requires direnv to be installed. direnv integration makes it possible to use the environment variables set by a direnv configuration to detect some language servers in $PATH instead of installing them. It also allows for those environment variables to be used in tasks.";
+      };
+    };
   };
   config = lib.mkIf cfg.enable {
     assertions = [
       {
         assertion = cfg.autoSave.delay == null || cfg.autoSave.preset == "after_delay";
         message = "only set the autosave delay when autosave is set to \"after_delay\"";
+      }
+      {
+        assertion = cfg.direnv.load != "disabled" || !cfg.direnv.enable;
+        message = "only set disabled when you don't enable it";
       }
     ];
     programs.zed-editor.userSettings = lib.mkMerge [
@@ -107,6 +130,9 @@ in
       ({
         # we reversed the logic for that setting
         disable_ai = !cfg.ai.enable;
+      })
+      ({
+        load_direnv = cfg.direnv.load;
       })
     ];
   };
