@@ -10,7 +10,12 @@ in
       default = true;
       description = "enable formatting on save";
     };
-    autosave = {
+    autoUpdate = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Whether or not to automatically check for updates.";
+    };
+    autoSave = {
       preset = lib.mkOption {
         # reference: https://github.com/zed-industries/zed/blob/a83ce67129ca2ba66addf5f5707cd2aa775f9f5b/docs/src/reference/all-settings.md#autosave
         type = lib.types.enum [
@@ -36,7 +41,7 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = cfg.autosave.preset != "after_delay" && cfg.autosave.delay.isDefined;
+        assertion = cfg.autoSave.preset != "after_delay" && cfg.autoSave.delay.isDefined;
         message = "only set the autosave delay when autosave is set to \"after_delay\"";
       }
     ];
@@ -47,16 +52,17 @@ in
       (lib.mkIf (!cfg.formatOnSave) {
         formatOnSave = "off";
       })
-      (lib.mkIf (cfg.autosave.preset == "after_delay") {
+      (lib.mkIf (cfg.autoSave.preset == "after_delay") {
         autosave = {
           after_delay = {
-            milliseconds = cfg.autosave.delay;
+            milliseconds = cfg.autoSave.delay;
           };
         };
       })
-      (lib.mkIf (cfg.autosave.preset != "after_delay") {
-        autosave = cfg.autosave.preset;
+      (lib.mkIf (cfg.autoSave.preset != "after_delay") {
+        autosave = cfg.autoSave.preset;
       })
+      ({autou_pdate = cfg.autoUpdate;})
     ];
   };
 }
