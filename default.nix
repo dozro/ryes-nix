@@ -9,6 +9,7 @@
         fish-greet = ./home-modules/integrations/fish/fish-greet.nix;
         git-lfs = ./home-modules/programs/git/lfs.nix;
         nano = ./home-modules/programs/nano.nix;
+        zed-editor = ./home-modules/programs/zed-editor.nix;
     };
     packages = pkgs: import ./pkgs { inherit pkgs; };
 }

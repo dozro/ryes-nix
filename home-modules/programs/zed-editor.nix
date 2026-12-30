@@ -1,0 +1,54 @@
+{config, lib, pkgs, ...}:
+
+let
+  cfg = config.programs.zed-editor;
+in
+{
+  options.programs.zed-editor = {
+    formatOnSave = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "enable formatting on save";
+    };
+    autosave = {
+      preset = lib.mkOption {
+        # reference: https://github.com/zed-industries/zed/blob/a83ce67129ca2ba66addf5f5707cd2aa775f9f5b/docs/src/reference/all-settings.md#autosave
+        type = lib.types.enum [
+          # autosave when focus changes
+          "on_focus_change"
+          # disable autosave
+          "off"
+          # autosave when the active window changes
+          "on_window_change"
+          # autosave after an inactivity period
+          "after_delay"
+        ];
+        default = "on_focus_change";
+        description = "Autosave settings, for reference see https://github.com/zed-industries/zed/blob/a83ce67129ca2ba66addf5f5707cd2aa775f9f5b/docs/src/reference/all-settings.md#autosave.";
+      };
+      delay = lib.mkOption {
+        type = lib.types.int;
+        default = 500;
+        description = "Autosave delay in ms; only set when preset is set to \"after_delay\"";
+      };
+    };
+  };
+  config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.autosave.preset != "after_delay" && cfg.autosave.delay.isDefined;
+        message = "only set the autosave delay when autosave is set to \"after_delay\"";
+      }
+    ];
+    programs.zed-editor.userSettings = {
+      lib.mkMerge [
+        (lib.mkIf (cfg.formatOnSave == true) {
+          formatOnSave = "on";
+        })
+        (lib.mkIf (cfg.formatOnSave == false) {
+          formatOnSave = "off";
+        })
+      ];
+    };
+  };
+}
