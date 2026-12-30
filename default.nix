@@ -9,7 +9,6 @@
         fish-greet = ./home-modules/integrations/fish/fish-greet.nix;
         git-lfs = ./home-modules/programs/git/lfs.nix;
         nano = ./home-modules/programs/nano.nix;
-        clam-av = ./home-modules/programs/clamav.nix;
     };
     packages = pkgs: import ./pkgs { inherit pkgs; };
 }
