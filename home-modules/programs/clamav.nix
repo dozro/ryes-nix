@@ -1,10 +1,10 @@
 {config, lib, pkgs, ...}:
 
 let
-    cfg = config.programs.clamav;
+    cfg = config.services.clamav;
 in
 {
-  options.programs.clamav = {
+  options.services.clamav = {
     enable = lib.mkEnableOption "clamav";
     package = lib.mkOption {
       type = lib.types.package;
