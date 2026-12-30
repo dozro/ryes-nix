@@ -49,6 +49,18 @@ in
           formatOnSave = "off";
         })
       ];
+      lib.mkMerge [
+        (lib.mkIf (cfg.autosave.preset == "after_delay") {
+          autosave = {
+            after_delay = {
+              milliseconds = cfg.autosave.delay;
+            };
+          };
+        })
+        (lib.mkIf (cfg.autosave.preset != "after_delay") {
+          autosave = cfg.autosave.preset;
+        })
+      ];
     };
   };
 }
