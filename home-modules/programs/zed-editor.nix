@@ -18,8 +18,8 @@ in
     closeOnFileDelete = lib.mkOption {
       type = lib.types.bool;
       default = false;
-      description = "Whether to automatically close editor tabs when their corresponding files are deleted from disk. When enabled, this setting will automatically close tabs for files that have been deleted from the file system. This is particularly useful for workflows involving temporary or scratch files that are frequently created and deleted. When disabled (default), deleted files remain open with a strikethrough through their tab title."
-    }
+      description = "Whether to automatically close editor tabs when their corresponding files are deleted from disk. When enabled, this setting will automatically close tabs for files that have been deleted from the file system. This is particularly useful for workflows involving temporary or scratch files that are frequently created and deleted. When disabled (default), deleted files remain open with a strikethrough through their tab title.";
+    };
     autoSignatureHelp = {
       enable = lib.mkOption {
         type = lib.types.bool;
