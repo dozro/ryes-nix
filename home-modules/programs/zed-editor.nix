@@ -40,27 +40,23 @@ in
         message = "only set the autosave delay when autosave is set to \"after_delay\"";
       }
     ];
-    programs.zed-editor.userSettings = {
-      lib.mkMerge [
-        (lib.mkIf (cfg.formatOnSave == true) {
-          formatOnSave = "on";
-        })
-        (lib.mkIf (cfg.formatOnSave == false) {
-          formatOnSave = "off";
-        })
-      ];
-      lib.mkMerge [
-        (lib.mkIf (cfg.autosave.preset == "after_delay") {
-          autosave = {
-            after_delay = {
-              milliseconds = cfg.autosave.delay;
-            };
+    programs.zed-editor.userSettings = lib.mkMerge [
+      (lib.mkIf cfg.formatOnSave {
+        formatOnSave = "on";
+      })
+      (lib.mkIf (!cfg.formatOnSave) {
+        formatOnSave = "off";
+      })
+      (lib.mkIf (cfg.autosave.preset == "after_delay") {
+        autosave = {
+          after_delay = {
+            milliseconds = cfg.autosave.delay;
           };
-        })
-        (lib.mkIf (cfg.autosave.preset != "after_delay") {
-          autosave = cfg.autosave.preset;
-        })
-      ];
-    };
+        };
+      })
+      (lib.mkIf (cfg.autosave.preset != "after_delay") {
+        autosave = cfg.autosave.preset;
+      })
+    ];
   };
 }
