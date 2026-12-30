@@ -32,9 +32,9 @@ in
         description = "Autosave settings, for reference see https://github.com/zed-industries/zed/blob/a83ce67129ca2ba66addf5f5707cd2aa775f9f5b/docs/src/reference/all-settings.md#autosave.";
       };
       delay = lib.mkOption {
-        type = lib.types.int;
-        default = 500;
-        description = "Autosave delay in ms; only set when preset is set to \"after_delay\"";
+        type = lib.types.nullOr lib.types.int;
+        default = null;
+        description = "Autosave delay in ms; only set when preset is set to \"after_delay\", default is 500";
       };
     };
   };
@@ -55,7 +55,7 @@ in
       (lib.mkIf (cfg.autoSave.preset == "after_delay") {
         autosave = {
           after_delay = {
-            milliseconds = cfg.autoSave.delay;
+            milliseconds = if cfg.autoSave.delay != null then cfg.autoSave.delay else 500;
           };
         };
       })
