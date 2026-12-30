@@ -15,6 +15,18 @@ in
       default = false;
       description = "Whether or not to automatically check for updates.";
     };
+    autoSignatureHelp = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Show method signatures in the editor when inside parentheses. For reference see https://github.com/zed-industries/zed/blob/a83ce67129ca2ba66addf5f5707cd2aa775f9f5b/docs/src/reference/all-settings.md#auto-signature-help";
+      };
+      afterEdits = lib.mkOption {
+        type = lib.types.bool;
+        default = cfg.autoSignatureHelp.enable;
+        description = "Whether to show the signature help after completion or a bracket pair inserted. If autoSignatureHelp.enable is enabled, this setting will be treated as enabled also.";
+      };
+    };
     autoSave = {
       preset = lib.mkOption {
         # reference: https://github.com/zed-industries/zed/blob/a83ce67129ca2ba66addf5f5707cd2aa775f9f5b/docs/src/reference/all-settings.md#autosave
@@ -62,7 +74,11 @@ in
       (lib.mkIf (cfg.autoSave.preset != "after_delay") {
         autosave = cfg.autoSave.preset;
       })
-      ({autou_pdate = cfg.autoUpdate;})
+      ({auto_update = cfg.autoUpdate;})
+      ({
+        auto_signature_help = cfg.autoSignatureHelp.enable;
+        show_signature_help_after_edits = cfg.autoSignatureHelp.afterEdits;
+      })
     ];
   };
 }
