@@ -59,7 +59,7 @@ in
         type = lib.types.bool;
         default = true;
         description = "Whether to use command history ranking for sorting in the command palette.";
-      }
+      };
     };
     ai = {
       enable = lib.mkOption {
